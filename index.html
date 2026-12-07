@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Conecta Empleo - Estudiantes Universitarios</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <div class="app-container">
+    <!-- Barra superior (30% Azul marino) -->
+    <header class="top-bar">
+      <div class="top-bar-left">
+        <button class="icon-btn" aria-label="Menú" title="Menú">☰</button>
+        <h1 class="app-title">Conecta Empleo</h1>
+      </div>
+      <div class="top-bar-right">
+        <a href="ayuda-cv.html" class="icon-btn" aria-label="Perfil" title="Ir a Perfil / CV">👤</a>
+        <button class="icon-btn" aria-label="Notificaciones" title="Notificaciones">🔔</button>
+      </div>
+    </header>
+
+    <!-- Contenido principal (60% Blanco y Gris claro) -->
+    <main class="main-content">
+      <h2 class="greeting">Hola, Albert</h2>
+
+      <!-- Caja Asistente de IA -->
+      <section class="ai-search-box" aria-label="Asistente de IA">
+        <div class="ai-badge-header">
+          <span class="ai-tag">✨ Asistente de IA</span>
+        </div>
+        <label for="ai-query" class="ai-prompt-label">¿Qué buscas?</label>
+        <div class="ai-input-group">
+          <input 
+            type="text" 
+            id="ai-query" 
+            class="ai-input" 
+            placeholder="Ej. Prácticas de analista, remoto..."
+          >
+          <button type="button" id="add-query-btn" class="btn-secondary-sm">Filtrar</button>
+        </div>
+      </section>
+
+      <!-- Filtros activos con botón ✕ -->
+      <section class="filters-section" aria-label="Filtros activos">
+        <span class="filters-label">Filtros:</span>
+        <div class="chips-container" id="filters-list">
+          <span class="filter-chip">
+            Análisis de datos
+            <button type="button" class="chip-close" aria-label="Quitar filtro Análisis de datos">✕</button>
+          </span>
+          <span class="filter-chip">
+            Lima
+            <button type="button" class="chip-close" aria-label="Quitar filtro Lima">✕</button>
+          </span>
+          <button type="button" id="add-filter-btn" class="filter-chip chip-add">+ filtros</button>
+        </div>
+      </section>
+
+      <!-- Pestañas de navegación interna -->
+      <nav class="category-tabs" aria-label="Categorías">
+        <a href="index.html" class="tab-item active">Prácticas</a>
+        <span class="tab-divider">|</span>
+        <a href="comparar.html" class="tab-item">Primer Empleo</a>
+        <span class="tab-divider">|</span>
+        <a href="#evento-charla" class="tab-item">Eventos</a>
+      </nav>
+
+      <!-- Tarjeta 1: Oferta de prácticas -->
+      <article class="card">
+        <h3 class="card-title">Practicante Pre-Profesional de Analista de Datos (Data Analytics)</h3>
+        <p class="card-meta"><strong>Empresa:</strong> Desconocido · Presencial</p>
+        <p class="card-meta">Lima, Chorrillos</p>
+
+        <ul class="req-list">
+          <li><span class="icon-cross">✗</span> Estudiante de 4to ciclo</li>
+          <li><span class="icon-cross">✗</span> Excel Básico</li>
+          <li><span class="icon-cross">✗</span> Inglés Avanzado</li>
+        </ul>
+
+        <p class="closing-time">Cierra en 1 semana</p>
+
+        <div class="card-action-right">
+          <a href="ayuda-cv.html" class="btn-primary">Enviar CV</a>
+        </div>
+      </article>
+
+      <!-- Tarjeta 2: Evento / Charla -->
+      <article class="card" id="evento-charla">
+        <h3 class="card-title">Charla: Tu primer Empleo</h3>
+        <p class="card-meta"><strong>Lugar:</strong> UPC San Miguel</p>
+        <p class="card-meta"><strong>¿Cuándo?:</strong> Jueves · Presencial</p>
+
+        <div class="card-action-right">
+          <button type="button" class="btn-primary" onclick="alert('¡Te has apuntado a la charla: Tu primer Empleo!')">Apuntarme</button>
+        </div>
+      </article>
+    </main>
+
+    <!-- Menú inferior (30% Azul marino) -->
+    <nav class="bottom-nav" aria-label="Navegación principal">
+      <a href="index.html" class="nav-link active">Inicio</a>
+      <span class="nav-sep">|</span>
+      <a href="comparar.html" class="nav-link">Buscar</a>
+      <span class="nav-sep">|</span>
+      <a href="comparar.html" class="nav-link">Guardados</a>
+      <span class="nav-sep">|</span>
+      <a href="ayuda-cv.html" class="nav-link">Perfil</a>
+    </nav>
+  </div>
+
+  <script>
+    // Funcionalidad para quitar filtros con la ✕ y añadir nuevos filtros simulados
+    const filtersList = document.getElementById('filters-list');
+    const addFilterBtn = document.getElementById('add-filter-btn');
+    const aiInput = document.getElementById('ai-query');
+    const addQueryBtn = document.getElementById('add-query-btn');
+
+    function createChip(text) {
+      const span = document.createElement('span');
+      span.className = 'filter-chip';
+      span.innerHTML = `${text} <button type="button" class="chip-close" aria-label="Quitar filtro ${text}">✕</button>`;
+      filtersList.insertBefore(span, addFilterBtn);
+    }
+
+    // Delegación de eventos para eliminar cualquier chip con ✕
+    filtersList.addEventListener('click', (e) => {
+      if (e.target.classList.contains('chip-close')) {
+        e.target.parentElement.remove();
+      }
+    });
+
+    // Añadir filtro desde el botón "+ filtros"
+    addFilterBtn.addEventListener('click', () => {
+      const presets = ['Presencial', 'Excel', '4to ciclo', 'Remoto'];
+      const randomFilter = presets[Math.floor(Math.random() * presets.length)];
+      createChip(randomFilter);
+    });
+
+    // Añadir filtro desde la caja del Asistente de IA
+    addQueryBtn.addEventListener('click', () => {
+      const value = aiInput.value.trim();
+      if (value) {
+        createChip(value);
+        aiInput.value = '';
+      }
+    });
+  </script>
+</body>
+</html>

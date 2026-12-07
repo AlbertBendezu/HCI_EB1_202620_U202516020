@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Conecta Empleo - Ayuda con CV</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <div class="app-container">
+    <!-- Barra superior -->
+    <header class="top-bar">
+      <div class="top-bar-left">
+        <a href="comparar.html" class="icon-btn back-link" aria-label="Volver a Comparar">←</a>
+        <h1 class="app-title">Ayuda con CV</h1>
+      </div>
+    </header>
+
+    <!-- Contenido principal -->
+    <main class="main-content">
+      <!-- Meta y Compatibilidad -->
+      <section class="card">
+        <h2 class="section-heading">Meta: Analista de datos (Tech)</h2>
+        
+        <div class="compatibility-row">
+          <span class="compat-label">Compatibilidad:</span>
+          <div class="compat-squares" aria-label="3 de 5 cuadros completados">
+            <span class="sq filled">■</span>
+            <span class="sq filled">■</span>
+            <span class="sq filled">■</span>
+            <span class="sq empty">□</span>
+            <span class="sq empty">□</span>
+          </div>
+          <strong class="compat-percent">60%</strong>
+        </div>
+
+        <div class="missing-skills">
+          <p class="missing-title">Faltantes:</p>
+          <div class="missing-list">
+            <span><strong class="icon-cross">✗</strong> SQL</span>
+            <span><strong class="icon-cross">✗</strong> Oracle</span>
+            <span><strong class="icon-cross">✗</strong> Power BI</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Sugerencia de IA interactiva -->
+      <section class="card suggestion-card">
+        <div class="ai-header-row">
+          <h2 class="section-heading">Sugerencia:</h2>
+          <span class="ai-tag">✨ Generado por IA</span>
+        </div>
+
+        <!-- Texto original -->
+        <div class="cv-quote-box original-box" id="original-text-box">
+          "Cordiné inventarios y reportes semanales del almacén"
+        </div>
+
+        <!-- Flecha Reemplazar -->
+        <div class="replace-indicator">
+          <span>Reemplazar</span>
+          <span class="arrow-down">↓</span>
+        </div>
+
+        <!-- Texto sugerido por IA (editable) -->
+        <div class="cv-quote-box ai-box" id="ai-suggestion-box">
+          <p id="ai-suggestion-text">"Analicé datos de inventario y elaboré reportes semanales para la toma de decisiones"</p>
+          <textarea id="ai-edit-area" class="edit-textarea hidden" rows="3"></textarea>
+        </div>
+
+        <!-- Mensaje de estado para feedback del usuario -->
+        <p id="status-feedback" class="status-feedback" aria-live="polite"></p>
+
+        <!-- Botones de acción: Aceptar, Editar, Rechazar -->
+        <div class="action-buttons-row">
+          <button type="button" id="btn-accept" class="btn-primary btn-action">Aceptar</button>
+          <button type="button" id="btn-edit" class="btn-secondary btn-action">Editar</button>
+          <button type="button" id="btn-reject" class="btn-secondary btn-action">Rechazar</button>
+        </div>
+
+        <!-- Botón Reestablecer -->
+        <div class="reset-row">
+          <button type="button" id="btn-reset" class="btn-reset">↺ Reestablecer</button>
+        </div>
+      </section>
+    </main>
+
+    <!-- Menú inferior -->
+    <nav class="bottom-nav" aria-label="Navegación principal">
+      <a href="index.html" class="nav-link">Inicio</a>
+      <span class="nav-sep">|</span>
+      <a href="comparar.html" class="nav-link">Ruta</a>
+      <span class="nav-sep">|</span>
+      <a href="ayuda-cv.html" class="nav-link active">Mi CV</a>
+      <span class="nav-sep">|</span>
+      <a href="index.html" class="nav-link">Perfil</a>
+    </nav>
+  </div>
+
+  <script>
+    const defaultSuggestion = '"Analicé datos de inventario y elaboré reportes semanales para la toma de decisiones"';
+    
+    const aiTextEl = document.getElementById('ai-suggestion-text');
+    const aiEditArea = document.getElementById('ai-edit-area');
+    const aiBox = document.getElementById('ai-suggestion-box');
+    const originalBox = document.getElementById('original-text-box');
+    const feedbackEl = document.getElementById('status-feedback');
+
+    const btnAccept = document.getElementById('btn-accept');
+    const btnEdit = document.getElementById('btn-edit');
+    const btnReject = document.getElementById('btn-reject');
+    const btnReset = document.getElementById('btn-reset');
+
+    let isEditing = false;
+
+    // Botón Aceptar
+    btnAccept.addEventListener('click', () => {
+      if (isEditing) {
+        const editedVal = aiEditArea.value.trim();
+        if (editedVal) {
+          aiTextEl.textContent = editedVal.startsWith('"') ? editedVal : `"${editedVal}"`;
+        }
+        aiEditArea.classList.add('hidden');
+        aiTextEl.classList.remove('hidden');
+        btnEdit.textContent = 'Editar';
+        isEditing = false;
+      }
+      aiBox.classList.remove('rejected-state');
+      aiBox.classList.add('accepted-state');
+      originalBox.classList.add('struck-text');
+      feedbackEl.textContent = '✓ Sugerencia aplicada a tu CV.';
+      feedbackEl.className = 'status-feedback success';
+    });
+
+    // Botón Editar
+    btnEdit.addEventListener('click', () => {
+      if (!isEditing) {
+        aiEditArea.value = aiTextEl.textContent.replace(/^"|"$/g, '');
+        aiTextEl.classList.add('hidden');
+        aiEditArea.classList.remove('hidden');
+        aiEditArea.focus();
+        btnEdit.textContent = 'Guardar';
+        isEditing = true;
+        feedbackEl.textContent = 'Editando texto sugerido...';
+        feedbackEl.className = 'status-feedback info';
+      } else {
+        const updatedText = aiEditArea.value.trim();
+        if (updatedText) {
+          aiTextEl.textContent = updatedText.startsWith('"') ? updatedText : `"${updatedText}"`;
+        }
+        aiEditArea.classList.add('hidden');
+        aiTextEl.classList.remove('hidden');
+        btnEdit.textContent = 'Editar';
+        isEditing = false;
+        feedbackEl.textContent = 'Cambios guardados. Pulsa "Aceptar" para confirmar.';
+        feedbackEl.className = 'status-feedback info';
+      }
+    });
+
+    // Botón Rechazar
+    btnReject.addEventListener('click', () => {
+      if (isEditing) {
+        aiEditArea.classList.add('hidden');
+        aiTextEl.classList.remove('hidden');
+        btnEdit.textContent = 'Editar';
+        isEditing = false;
+      }
+      aiBox.classList.remove('accepted-state');
+      aiBox.classList.add('rejected-state');
+      originalBox.classList.remove('struck-text');
+      feedbackEl.textContent = '✗ Sugerencia rechazada. Se mantiene el texto original.';
+      feedbackEl.className = 'status-feedback danger';
+    });
+
+    // Botón Reestablecer
+    btnReset.addEventListener('click', () => {
+      aiTextEl.textContent = defaultSuggestion;
+      aiEditArea.classList.add('hidden');
+      aiTextEl.classList.remove('hidden');
+      btnEdit.textContent = 'Editar';
+      isEditing = false;
+      aiBox.classList.remove('accepted-state', 'rejected-state');
+      originalBox.classList.remove('struck-text');
+      feedbackEl.textContent = '';
+      feedbackEl.className = 'status-feedback';
+    });
+  </script>
+</body>
+</html>

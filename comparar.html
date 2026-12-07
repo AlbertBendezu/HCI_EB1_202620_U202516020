@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Conecta Empleo - Comparar Ofertas</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <div class="app-container">
+    <!-- Barra superior con flecha de regreso -->
+    <header class="top-bar">
+      <div class="top-bar-left">
+        <a href="index.html" class="icon-btn back-link" aria-label="Volver a Inicio">←</a>
+        <h1 class="app-title">Comparar ofertas</h1>
+      </div>
+    </header>
+
+    <!-- Contenido principal -->
+    <main class="main-content">
+      <!-- Criterios seleccionados -->
+      <section class="criteria-section">
+        <h2 class="section-heading">Criterios</h2>
+        <div class="chips-container">
+          <span class="criteria-chip">Sueldo: 1200</span>
+          <span class="criteria-chip">Modalidad: Presencial</span>
+          <span class="criteria-chip">Ubicación: Lima</span>
+          <button type="button" class="criteria-add-btn" aria-label="Agregar criterio" title="Agregar criterio">+</button>
+        </div>
+      </section>
+
+      <!-- Tabla comparativa de puestos -->
+      <section class="card comparison-card" aria-label="Tabla comparativa">
+        <table class="compare-table">
+          <thead>
+            <tr>
+              <th></th>
+              <th>Analista</th>
+              <th>Junior</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="row-label">Sueldo</td>
+              <td class="check-yes">✓</td>
+              <td class="check-yes">✓</td>
+            </tr>
+            <tr>
+              <td class="row-label">Modalidad</td>
+              <td class="check-no">✗</td>
+              <td class="check-yes">✓</td>
+            </tr>
+            <tr>
+              <td class="row-label">Ubicación</td>
+              <td class="check-yes">✓</td>
+              <td class="check-no">✗</td>
+            </tr>
+            <tr>
+              <td class="row-label">Recomendado</td>
+              <td class="level-text">Medio</td>
+              <td class="level-text">Medio</td>
+            </tr>
+            <tr>
+              <td></td>
+              <td>
+                <a href="ayuda-cv.html" class="btn-primary btn-table">Postular</a>
+              </td>
+              <td>
+                <a href="ayuda-cv.html" class="btn-primary btn-table">Postular</a>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <!-- Sección Recomendado para ti (Marcado como Recomendación de IA) -->
+      <section class="card ai-recommended-card" aria-label="Recomendado para ti por IA">
+        <div class="ai-header-row">
+          <h2 class="section-heading">Recomendado para ti</h2>
+          <span class="ai-tag">✨ Recomendación de IA</span>
+        </div>
+
+        <h3 class="card-title">Practicante Profesional</h3>
+        <p class="card-meta">Presencial - 2000 soles</p>
+        <p class="ai-match-quote">"Coincide con tus intereses"</p>
+
+        <div class="card-action-right">
+          <a href="ayuda-cv.html" class="btn-primary">Me interesa</a>
+        </div>
+      </section>
+    </main>
+
+    <!-- Menú inferior -->
+    <nav class="bottom-nav" aria-label="Navegación principal">
+      <a href="index.html" class="nav-link">Inicio</a>
+      <span class="nav-sep">|</span>
+      <a href="index.html" class="nav-link">Buscar</a>
+      <span class="nav-sep">|</span>
+      <a href="comparar.html" class="nav-link active">Comparar</a>
+      <span class="nav-sep">|</span>
+      <a href="ayuda-cv.html" class="nav-link">Perfil</a>
+    </nav>
+  </div>
+</body>
+</html>
