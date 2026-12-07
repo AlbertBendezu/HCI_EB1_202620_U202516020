@@ -1,0 +1,614 @@
+/* =========================================================
+   REGLA DE COLOR 60-30-10
+   60% : #FFFFFF (blanco) y #F3F4F6 (gris claro)
+   30% : #1E3A5F (azul marino - barras y títulos)
+   10% : #C2410C (naranja - solo botones principales)
+   ========================================================= */
+
+:root {
+  --bg-white: #FFFFFF;
+  --bg-light: #F3F4F6;
+  --navy: #1E3A5F;
+  --navy-light: #E8EEF5;
+  --orange: #C2410C;
+  --orange-hover: #9A3412;
+  --text-dark: #1F2937;
+  --text-muted: #4B5563;
+  --border-color: #D1D5DB;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  background-color: #E5E7EB;
+  color: var(--text-dark);
+  line-height: 1.5;
+  font-size: 16px;
+}
+
+/* Contenedor principal formato celular (máx 420px centrado) */
+.app-container {
+  max-width: 420px;
+  min-height: 100vh;
+  margin: 0 auto;
+  background-color: var(--bg-light);
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.12);
+}
+
+/* =========================================================
+   BARRA SUPERIOR (30% Azul marino)
+   ========================================================= */
+.top-bar {
+  background-color: var(--navy);
+  color: var(--bg-white);
+  padding: 14px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.top-bar-left,
+.top-bar-right {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.app-title {
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--bg-white);
+}
+
+.icon-btn {
+  background: transparent;
+  border: none;
+  color: var(--bg-white);
+  font-size: 1.35rem;
+  cursor: pointer;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 36px;
+  min-height: 36px;
+}
+
+/* =========================================================
+   CONTENIDO PRINCIPAL (60% Blanco y Gris claro)
+   ========================================================= */
+.main-content {
+  flex: 1;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.greeting {
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: var(--navy);
+}
+
+.section-heading {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--navy);
+  margin-bottom: 6px;
+}
+
+/* Tarjetas blancas */
+.card {
+  background-color: var(--bg-white);
+  border-radius: 12px;
+  padding: 16px;
+  border: 1px solid var(--border-color);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+}
+
+.card-title {
+  font-size: 1.08rem;
+  font-weight: 700;
+  color: var(--navy);
+  margin-bottom: 8px;
+}
+
+.card-meta {
+  font-size: 0.95rem;
+  color: var(--text-dark);
+  margin-bottom: 4px;
+}
+
+/* =========================================================
+   BOTONES (10% Naranja solo en botones principales)
+   ========================================================= */
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--orange);
+  color: var(--bg-white);
+  font-weight: 700;
+  font-size: 1rem;
+  text-decoration: none;
+  border: none;
+  border-radius: 10px;
+  padding: 12px 20px;
+  min-height: 46px;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.btn-primary:hover {
+  background-color: var(--orange-hover);
+}
+
+.btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--bg-white);
+  color: var(--navy);
+  font-weight: 700;
+  font-size: 0.95rem;
+  border: 2px solid var(--navy);
+  border-radius: 10px;
+  padding: 10px 14px;
+  min-height: 46px;
+  cursor: pointer;
+}
+
+.btn-secondary:hover {
+  background-color: var(--navy-light);
+}
+
+.btn-secondary-sm {
+  background-color: var(--navy);
+  color: var(--bg-white);
+  border: none;
+  border-radius: 8px;
+  padding: 0 14px;
+  min-height: 42px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.card-action-right {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 12px;
+}
+
+/* =========================================================
+   PANTALLA 1: ASISTENTE DE IA, FILTROS Y LISTAS
+   ========================================================= */
+.ai-search-box {
+  background-color: var(--bg-white);
+  border: 2px solid var(--navy);
+  border-radius: 12px;
+  padding: 14px;
+}
+
+.ai-badge-header,
+.ai-header-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 6px;
+  flex-wrap: wrap;
+}
+
+.ai-tag {
+  background-color: var(--navy-light);
+  color: var(--navy);
+  font-size: 0.8rem;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 20px;
+}
+
+.ai-prompt-label {
+  display: block;
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--navy);
+  margin-bottom: 8px;
+}
+
+.ai-input-group {
+  display: flex;
+  gap: 8px;
+}
+
+.ai-input {
+  flex: 1;
+  padding: 10px 12px;
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  font-size: 0.95rem;
+  background-color: var(--bg-light);
+}
+
+.filters-section {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.filters-label {
+  font-weight: 700;
+  color: var(--navy);
+  font-size: 0.95rem;
+}
+
+.chips-container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+
+.filter-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background-color: var(--bg-white);
+  border: 1.5px solid var(--navy);
+  color: var(--navy);
+  font-weight: 600;
+  font-size: 0.9rem;
+  padding: 6px 12px;
+  border-radius: 20px;
+}
+
+.chip-close {
+  background: none;
+  border: none;
+  color: var(--navy);
+  font-weight: 700;
+  font-size: 0.95rem;
+  cursor: pointer;
+  padding: 2px 4px;
+}
+
+.chip-add {
+  background-color: var(--navy-light);
+  cursor: pointer;
+}
+
+/* Pestañas Prácticas | Primer Empleo | Eventos */
+.category-tabs {
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  background-color: var(--bg-white);
+  padding: 10px 8px;
+  border-radius: 10px;
+  border: 1px solid var(--border-color);
+}
+
+.tab-item {
+  text-decoration: none;
+  color: var(--text-muted);
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+
+.tab-item.active {
+  color: var(--navy);
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.tab-divider {
+  color: var(--border-color);
+}
+
+.req-list {
+  list-style: none;
+  margin: 10px 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.req-list li {
+  font-size: 0.95rem;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.icon-cross {
+  color: #B91C1C;
+  font-weight: 700;
+}
+
+.closing-time {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  margin-top: 6px;
+}
+
+/* =========================================================
+   PANTALLA 2: COMPARAR OFERTAS Y RECOMENDACIÓN IA
+   ========================================================= */
+.criteria-chip {
+  background-color: var(--bg-white);
+  border: 1.5px solid var(--navy);
+  color: var(--navy);
+  padding: 6px 12px;
+  border-radius: 10px;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.criteria-add-btn {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 2px solid var(--navy);
+  background-color: var(--bg-white);
+  color: var(--navy);
+  font-size: 1.2rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.compare-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: center;
+}
+
+.compare-table th {
+  color: var(--navy);
+  font-size: 1.05rem;
+  padding-bottom: 12px;
+  border-bottom: 2px solid var(--bg-light);
+}
+
+.compare-table td {
+  padding: 12px 6px;
+  border-bottom: 1px solid var(--bg-light);
+  font-size: 0.95rem;
+}
+
+.compare-table .row-label {
+  text-align: left;
+  font-weight: 700;
+  color: var(--navy);
+}
+
+.check-yes {
+  color: #15803D;
+  font-size: 1.2rem;
+  font-weight: 700;
+}
+
+.check-no {
+  color: #B91C1C;
+  font-size: 1.2rem;
+  font-weight: 700;
+}
+
+.level-text {
+  font-weight: 600;
+  color: var(--text-dark);
+}
+
+.btn-table {
+  padding: 10px 14px;
+  font-size: 0.92rem;
+  min-height: 42px;
+}
+
+.ai-recommended-card {
+  border: 2px solid var(--navy);
+}
+
+.ai-match-quote {
+  font-style: italic;
+  color: var(--navy);
+  font-weight: 600;
+  margin-top: 6px;
+}
+
+/* =========================================================
+   PANTALLA 3: AYUDA CON CV (INTERACTIVA CON JS)
+   ========================================================= */
+.compatibility-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 10px 0;
+  flex-wrap: wrap;
+}
+
+.compat-label {
+  font-weight: 600;
+}
+
+.compat-squares {
+  font-size: 1.25rem;
+  letter-spacing: 2px;
+  color: var(--navy);
+}
+
+.compat-percent {
+  color: var(--navy);
+  font-size: 1.05rem;
+}
+
+.missing-title {
+  font-weight: 700;
+  color: var(--navy);
+  margin-bottom: 6px;
+}
+
+.missing-list {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+  font-weight: 600;
+}
+
+.cv-quote-box {
+  background-color: var(--bg-light);
+  border-radius: 10px;
+  padding: 12px 14px;
+  font-size: 0.98rem;
+  border-left: 4px solid var(--navy);
+}
+
+.ai-box {
+  background-color: var(--navy-light);
+  border-left: 4px solid var(--navy);
+  transition: all 0.2s ease;
+}
+
+.ai-box.accepted-state {
+  background-color: #DCFCE7;
+  border-left-color: #15803D;
+}
+
+.ai-box.rejected-state {
+  background-color: #FEE2E2;
+  border-left-color: #B91C1C;
+  opacity: 0.75;
+}
+
+.struck-text {
+  text-decoration: line-through;
+  opacity: 0.6;
+}
+
+.replace-indicator {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  margin: 10px 0;
+  font-weight: 700;
+  color: var(--navy);
+}
+
+.arrow-down {
+  font-size: 1.2rem;
+}
+
+.edit-textarea {
+  width: 100%;
+  font-family: inherit;
+  font-size: 0.95rem;
+  padding: 8px;
+  border: 1.5px solid var(--navy);
+  border-radius: 8px;
+  background-color: var(--bg-white);
+}
+
+.hidden {
+  display: none;
+}
+
+.status-feedback {
+  font-size: 0.9rem;
+  font-weight: 600;
+  margin-top: 10px;
+  min-height: 20px;
+}
+
+.status-feedback.success {
+  color: #15803D;
+}
+
+.status-feedback.danger {
+  color: #B91C1C;
+}
+
+.status-feedback.info {
+  color: var(--navy);
+}
+
+.action-buttons-row {
+  display: flex;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.btn-action {
+  flex: 1;
+  padding: 10px 8px;
+  font-size: 0.95rem;
+}
+
+.reset-row {
+  margin-top: 14px;
+  display: flex;
+  justify-content: flex-start;
+}
+
+.btn-reset {
+  background: none;
+  border: none;
+  color: var(--navy);
+  font-weight: 700;
+  font-size: 0.95rem;
+  cursor: pointer;
+  padding: 8px 4px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.btn-reset:hover {
+  text-decoration: underline;
+}
+
+/* =========================================================
+   MENÚ INFERIOR (30% Azul marino)
+   ========================================================= */
+.bottom-nav {
+  background-color: var(--navy);
+  color: var(--bg-white);
+  padding: 14px 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  position: sticky;
+  bottom: 0;
+  z-index: 10;
+}
+
+.nav-link {
+  color: #CBD5E1;
+  text-decoration: none;
+  font-size: 0.95rem;
+  font-weight: 600;
+  padding: 4px 6px;
+}
+
+.nav-link.active,
+.nav-link:hover {
+  color: var(--bg-white);
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.nav-sep {
+  color: #64748B;
+}
